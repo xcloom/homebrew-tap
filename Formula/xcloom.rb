@@ -1,4 +1,4 @@
-# Homebrew formula for XCLoom v0.10.8.
+# Homebrew formula for XCLoom v0.11.1.
 
 require "json"
 require "open3"
@@ -6,7 +6,7 @@ require "open3"
 class Xcloom < Formula
   desc "Build, preview, hot-reload, sign, verify, and ship Apple-platform apps"
   homepage "https://xcloom.dev"
-  version "0.10.8"
+  version "0.11.1"
   # Core local engine is FSL-1.1-ALv2 (converts to Apache-2.0 after two years);
   # skills/ is Apache-2.0. See docs/licensing.md.
   license :cannot_represent
@@ -14,24 +14,24 @@ class Xcloom < Formula
   on_macos do
     on_arm do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-aarch64-apple-darwin.tar.gz"
-      sha256 "084ec979e400599e352613160b2a958b7a23c37abf1fda83b6de6c37f30253e7"
+      sha256 "af8331a474d76047624df17c3443c6af3148056b719a1fb72f78ee5405cd9675"
     end
 
     on_intel do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-x86_64-apple-darwin.tar.gz"
-      sha256 "90511d4dd62e5df0ea0e8c92e612a18f682577e377ce339601c95d743a10e193"
+      sha256 "ef46259f951aecf2656b5dd45edcce9c093a33c47ac281704cce26af93fc4c83"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "87096772e464146007b1357433df680dbcb8d539ef7cf84c72316e55e077ad1f"
+      sha256 "e339eeac79a28e805ab32999a3c18666c945b6a14ae3f6780b0268c3e41c4ee1"
     end
 
     on_intel do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "4a013698e8ae3c948b60c968e8873632a962385a17677917d6b911694e114e4a"
+      sha256 "53438174ad1892d60807dc95ec56b9a07ba2f2e91a8426dcf326cf12f421817b"
     end
   end
 
