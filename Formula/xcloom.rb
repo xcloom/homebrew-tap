@@ -1,4 +1,4 @@
-# Homebrew formula for XCLoom v0.11.2.
+# Homebrew formula for XCLoom v0.12.1.
 
 require "json"
 require "open3"
@@ -6,7 +6,7 @@ require "open3"
 class Xcloom < Formula
   desc "Build, preview, hot-reload, sign, verify, and ship Apple-platform apps"
   homepage "https://xcloom.dev"
-  version "0.11.2"
+  version "0.12.1"
   # Core local engine is FSL-1.1-ALv2 (converts to Apache-2.0 after two years);
   # skills/ is Apache-2.0. See docs/licensing.md.
   license :cannot_represent
@@ -14,29 +14,30 @@ class Xcloom < Formula
   on_macos do
     on_arm do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-aarch64-apple-darwin.tar.gz"
-      sha256 "c6c5698523e7d0cee964e882cd5a27afb4621950ed881498cd74309576ebeca7"
+      sha256 "9ff259350016d346e8b359a13e31a41612b4e3577056f7e39a6580ec7bda26b9"
     end
 
     on_intel do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-x86_64-apple-darwin.tar.gz"
-      sha256 "c5789529795d20c3b3d73dab866078453a079e3f5f9d95fd90c70dda68bb8d0f"
+      sha256 "b8050df1b8ca14156eba597e587df2115a61f53ba5581fbaa0133f7e0734441f"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "0666631d3a5680738bbef582bcfc8720486f0b362f4893b6e3b35a592a8ab0ee"
+      sha256 "9b11b038acc4518c613fec514126cc6ba632a767136efdf176c2cc1ef9a3e0ab"
     end
 
     on_intel do
       url "https://github.com/xcloom/xcloom/releases/download/v#{version}/xcloom-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "79c274ffddf12d6f734492abe758fe179bf835968980f54fffb861a64c301992"
+      sha256 "2db8b36cfd2331884a84221d377055aa2e1b62800fec8c883df03635ecf27fa1"
     end
   end
 
   def install
     bin.install "xcloom"
+    pkgshare.install "runtime" if Dir.exist?("runtime/ios")
     doc.install "NOTICE" if File.exist?("NOTICE")
     prefix.install "LICENSE" if File.exist?("LICENSE")
     prefix.install "LICENSE-FSL-1.1-ALv2" if File.exist?("LICENSE-FSL-1.1-ALv2")
